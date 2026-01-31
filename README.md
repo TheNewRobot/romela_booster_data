@@ -58,12 +58,37 @@ ros2 run booster_recorder extract_rosbag --bag ./experiment_001 --output ./data/
 | `/booster/motor_cmd` | `BoosterMotorCmd` | 500 Hz |
 | `/booster/control_cmd` | `BoosterControlCmd` | 50 Hz |
 
-## Joint Indexing
 
-- **0-10**: Upper body (head, arms)
-- **11-22**: Legs (locomotion policy)
-  - 11-16: Left leg
-  - 17-22: Right leg
+## Complete Joint Index Map (23 Joints)
+
+| Index | Group | Joint Name | Default Position (rad) | Kp | Kd | Torque Limit (Nm) |
+|-------|-------|------------|------------------------|----|----|-------------------|
+| **0** | Head | Head Yaw | 0.0 | 20 | 0.2 | 7 |
+| **1** | Head | Head Pitch | 0.0 | 20 | 0.2 | 7 |
+| **2** | Left Arm | Shoulder Pitch | 0.2 | 20 | 0.5 | 10 |
+| **3** | Left Arm | Shoulder Roll | -1.35 | 20 | 0.5 | 10 |
+| **4** | Left Arm | Elbow Pitch | 0.0 | 20 | 0.5 | 10 |
+| **5** | Left Arm | Elbow Yaw | -0.5 | 20 | 0.5 | 10 |
+| **6** | Right Arm | Shoulder Pitch | 0.2 | 20 | 0.5 | 10 |
+| **7** | Right Arm | Shoulder Roll | 1.35 | 20 | 0.5 | 10 |
+| **8** | Right Arm | Elbow Pitch | 0.0 | 20 | 0.5 | 10 |
+| **9** | Right Arm | Elbow Yaw | 0.5 | 20 | 0.5 | 10 |
+| **10** | Waist | Waist Yaw | 0.0 | 200 | 5.0 | 30 |
+| **11** | Left Leg | Hip Pitch | -0.2 | 200 | 5.0 | 60 |
+| **12** | Left Leg | Hip Roll | 0.0 | 200 | 5.0 | 25 |
+| **13** | Left Leg | Hip Yaw | 0.0 | 200 | 5.0 | 30 |
+| **14** | Left Leg | Knee Pitch | 0.4 | 200 | 5.0 | 60 |
+| **15** | Left Leg | Ankle Pitch* | -0.25 | 50 | 3.0 | 24 |
+| **16** | Left Leg | Ankle Roll* | 0.0 | 50 | 3.0 | 15 |
+| **17** | Right Leg | Hip Pitch | -0.2 | 200 | 5.0 | 60 |
+| **18** | Right Leg | Hip Roll | 0.0 | 200 | 5.0 | 25 |
+| **19** | Right Leg | Hip Yaw | 0.0 | 200 | 5.0 | 30 |
+| **20** | Right Leg | Knee Pitch | 0.4 | 200 | 5.0 | 60 |
+| **21** | Right Leg | Ankle Pitch* | -0.25 | 50 | 3.0 | 24 |
+| **22** | Right Leg | Ankle Roll* | 0.0 | 50 | 3.0 | 15 |
+
+*\* Parallel mechanism joints (indices 15, 16, 21, 22) — use torque control mode*
+
 
 ## Requirements
 
