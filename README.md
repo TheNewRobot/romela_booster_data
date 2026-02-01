@@ -22,17 +22,37 @@ colcon build --packages-select booster_msgs booster_recorder
 source install/setup.bash
 ```
 
-## Usage
+### 1. Recording Data (On Robot in booster_perception computer)
 
-### 1. Recording Data (On Robot)
-
+**Terminal 1 — Start the hardware bridge:**
 ```bash
-# Terminal 1: Start the hardware bridge
-ros2 launch booster_hardware_bridge booster_bridge.launch.py
-
-# Terminal 2: Record topics
-ros2 bag record /booster/sensor_data /booster/motor_cmd /booster/control_cmd -o experiment_001
+cd ~/Workspace/booster_sim2real/booster_bridge/ros2_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 launch booster_hardware_bridge robot_bridge.launch.py use_monitor:=false
 ```
+
+**Terminal 2 — Record data:**
+```bash
+cd ~/Workspace/booster_sim2real/booster_bridge/ros2_ws
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+ros2 bag record /booster/sensor_data /booster/motor_cmd /booster/control_cmd -o rosbags/$(date +%Y-%m-%d_%H-%M-%S)
+```
+
+**Useful checks:**
+```bash
+# Verify data is flowing (~500 Hz)
+ros2 topic hz /booster/sensor_data
+
+# View live data
+ros2 topic echo /booster/sensor_data --once
+
+# Inspect recording after capture
+ros2 bag info 
+```
+
+**Note:** Run `colcon build` with conda deactivated if the workspace hasn't been built yet.
 
 ### 2. Extracting Data (Offline)
 
