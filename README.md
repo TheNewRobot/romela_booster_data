@@ -40,6 +40,14 @@ source install/setup.bash
 ros2 bag record /booster/sensor_data /booster/motor_cmd /booster/control_cmd -o rosbags/$(date +%Y-%m-%d_%H-%M-%S)
 ```
 
+If you run it with deploy_ros.py, then
+```bash
+source /opt/ros/humble/setup.bash
+source ~/Workspace/booster_sim2real/booster_bridge/ros2_ws/install/setup.bash
+cd ~/Workspace/booster_sim2real/booster_bridge/ros2_ws
+ros2 bag record /booster/sensor_data /booster/control_cmd /booster/motor_cmd /booster/policy_obs /booster/policy_actions -o rosbags/$(date +%Y-%m-%d_%H-%M-%S)
+```
+
 **Useful checks:**
 ```bash
 # Verify data is flowing (~500 Hz)
